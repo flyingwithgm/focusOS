@@ -1,0 +1,23 @@
+{
+  "name": "FocusOS",
+  "short_name": "FocusOS",
+  "description": "A calm, premium operating system for student focus, planning, and progress.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0d1328",
+  "theme_color": "#0d1328",
+  "icons": [
+    {
+      "src": "./icons/logo-mark-primary.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

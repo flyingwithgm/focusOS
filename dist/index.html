@@ -1,0 +1,1190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FocusOS | Student Operating System</title>
+    <meta name="theme-color" content="#0d1328" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="manifest" href="/assets/manifest-BtcFU_Ip.webmanifest" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="icon" href="/assets/logo-mark-primary-BQnv4Sul.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/assets/logo-mark-primary-BQnv4Sul.svg" />
+    <script type="module" crossorigin src="/assets/index-DxB16I_B.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BOZTsJYS.css">
+  </head>
+  <body data-theme="dark">
+    <div id="ambient-field" class="ambient-field" aria-hidden="true">
+      <span class="ambient-orb orb-a"></span>
+      <span class="ambient-orb orb-b"></span>
+      <span class="ambient-orb orb-c"></span>
+    </div>
+    <div id="overlay-root"></div>
+    <div id="boot-overlay" class="boot-overlay" aria-hidden="true">
+      <div class="boot-card">
+        <div class="boot-mark" aria-hidden="true"></div>
+        <strong>FocusOS</strong>
+        <small class="muted">Calm operating system for students.</small>
+      </div>
+    </div>
+    <section id="auth-gate" class="auth-gate hidden" aria-hidden="true">
+      <article class="auth-gate-card">
+        <div class="auth-gate-head">
+          <span class="brand-tag">Welcome</span>
+          <h2>Sign in to your student OS</h2>
+          <p class="muted">Choose how you want FocusOS to remember you. Cloud modes keep your data tied to a real user record. Local mode stays on this device only.</p>
+        </div>
+        <div class="auth-gate-options">
+          <button id="auth-gate-google-btn" class="auth-gate-option auth-gate-google" type="button">
+            <strong>Continue with Google</strong>
+            <small class="muted">Best for syncing across devices and keeping a permanent account.</small>
+          </button>
+          <button id="auth-gate-guest-btn" class="auth-gate-option" type="button">
+            <strong>Continue as Guest Cloud</strong>
+            <small class="muted">Low-friction account with user tracking and an upgrade path to Google later.</small>
+          </button>
+          <button id="auth-gate-local-btn" class="auth-gate-option" type="button">
+            <strong>Continue locally</strong>
+            <small class="muted">Stay on this browser only for now. You can connect cloud sync later from Profile.</small>
+          </button>
+        </div>
+        <div class="auth-gate-foot">
+          <small id="auth-gate-status" class="muted">Your tasks, courses, timetable, and GPA data will stay consistent with the mode you choose.</small>
+        </div>
+      </article>
+    </section>
+    <section id="onboarding-overlay" class="onboarding-overlay hidden" aria-hidden="true">
+      <article class="onboarding-card">
+        <div class="onboarding-topbar">
+          <div>
+            <span class="brand-tag">First Run</span>
+            <strong>Setup your student OS</strong>
+          </div>
+          <div class="onboarding-progress-meta">
+            <strong id="onboarding-progress-label">0 / 4 ready</strong>
+            <div class="onboarding-progress-track" aria-hidden="true">
+              <span id="onboarding-progress-fill"></span>
+            </div>
+          </div>
+        </div>
+        <div class="onboarding-layout">
+          <div class="onboarding-intro">
+            <span class="brand-tag">Setup Flow</span>
+            <h2>Welcome to FocusOS</h2>
+            <p class="muted">Set your baseline once. FocusOS will guide focus, scheduling, reminders, and performance from there.</p>
+            <div class="onboarding-points">
+              <div class="onboarding-point">
+                <strong>Calm command center</strong>
+                <small class="muted">Know what matters now without drowning in a crowded dashboard.</small>
+              </div>
+              <div class="onboarding-point">
+                <strong>Signals that actually help</strong>
+                <small class="muted">Class reminders, deadline pressure, and recovery prompts appear before things slip.</small>
+              </div>
+              <div class="onboarding-point">
+                <strong>One connected student system</strong>
+                <small class="muted">Courses, timetable, GPA, and focus time all reinforce each other.</small>
+              </div>
+            </div>
+            <ul id="onboarding-checklist" class="clean-list onboarding-checklist">
+              <li class="onboarding-checklist-item"><span class="status-dot"></span><span>Add your identity</span></li>
+              <li class="onboarding-checklist-item"><span class="status-dot"></span><span>Set your weekly rhythm</span></li>
+              <li class="onboarding-checklist-item"><span class="status-dot"></span><span>Choose a visual mode</span></li>
+              <li class="onboarding-checklist-item"><span class="status-dot"></span><span>Enable alerts for live signals</span></li>
+            </ul>
+          </div>
+          <div class="onboarding-panel">
+            <div class="onboarding-panel-head">
+              <div>
+                <p class="muted">Setup Details</p>
+                <h3>Make FocusOS feel native to you</h3>
+              </div>
+              <span class="onboarding-step-chip">Step 1</span>
+            </div>
+            <form id="onboarding-form" class="grid-two">
+              <label class="control">
+                <span>Name</span>
+                <input id="onboarding-name" type="text" placeholder="Your name" />
+              </label>
+              <label class="control">
+                <span>Weekly Target (min)</span>
+                <input id="onboarding-target" type="number" min="60" step="30" value="300" />
+              </label>
+              <label class="control grid-full">
+                <span>Theme</span>
+                <select id="onboarding-theme">
+                  <option value="dark" selected>Dark</option>
+                  <option value="light">Light</option>
+                </select>
+              </label>
+              <div class="onboarding-notify-card grid-full">
+                <div>
+                  <strong>Alerts & reminders</strong>
+                  <small id="onboarding-notify-status" class="muted">Not enabled yet. FocusOS will still work, but live reminders stay in-app only.</small>
+                </div>
+                <button id="onboarding-notify-btn" class="ghost-btn" type="button">Enable Alerts</button>
+              </div>
+              <div class="onboarding-auth-card grid-full">
+                <div>
+                  <strong>Account mode</strong>
+                  <small id="onboarding-auth-status" class="muted">Stay local, continue as guest, or connect Google now. You can upgrade later without losing progress.</small>
+                </div>
+                <div class="row-wrap onboarding-auth-actions">
+                  <button id="onboarding-auth-guest-btn" class="ghost-btn" type="button">Guest Cloud</button>
+                  <button id="onboarding-auth-google-btn" class="primary-btn" type="button">Google</button>
+                </div>
+              </div>
+              <div class="onboarding-footer grid-full">
+                <p class="muted onboarding-footnote">You can change all of this later in Profile and Settings.</p>
+                <button class="primary-btn grid-full" type="submit">Launch FocusOS</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </article>
+    </section>
+    <aside id="spaces-drawer" class="spaces-drawer hidden">
+      <div class="spaces-head">
+        <h2>Spaces</h2>
+        <button id="spaces-close" class="ghost-btn icon-btn" type="button">
+          <span data-lucide="x"></span>
+        </button>
+      </div>
+      <div class="spaces-group">
+        <p class="muted">Workspace</p>
+        <button class="space-item" data-space-view="home" type="button"><span data-lucide="house"></span>Home OS</button>
+        <button class="space-item" data-space-view="plan" type="button"><span data-lucide="check-check"></span>Execution</button>
+        <button class="space-item" data-space-view="analytics" type="button"><span data-lucide="chart-column"></span>Intelligence</button>
+      </div>
+      <div class="spaces-group">
+        <p class="muted">Utilities</p>
+        <button class="space-item" data-space-view="calendar" type="button"><span data-lucide="calendar-days"></span>Calendar</button>
+        <button class="space-item" data-space-view="schedule" type="button"><span data-lucide="clock-3"></span>Schedule</button>
+        <button class="space-item" data-space-view="profile" type="button"><span data-lucide="user-round"></span>Profile</button>
+      </div>
+    </aside>
+    <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+
+    <section id="command-palette" class="command-palette hidden" aria-hidden="true">
+      <div class="palette-card">
+        <div class="palette-head">
+          <span data-lucide="search"></span>
+          <input id="command-input" type="text" placeholder="Jump to view, start focus, create task..." />
+          <kbd>ESC</kbd>
+        </div>
+        <ul id="command-results" class="command-results"></ul>
+      </div>
+    </section>
+
+    <section id="focus-active" class="focus-panel hidden" aria-hidden="true">
+      <div class="focus-stage">
+        <p class="muted" id="focus-active-label"></p>
+        <div class="focus-visual center">
+          <svg viewBox="0 0 120 120" class="focus-ring breathing" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" class="focus-ring-track"></circle>
+            <circle cx="60" cy="60" r="52" class="focus-ring-progress" id="focus-ring-progress"></circle>
+          </svg>
+          <p id="focus-countdown" class="countdown">00:00</p>
+          <p id="focus-ring-label" class="focus-ring-label">Ready</p>
+        </div>
+        <div class="row-wrap center">
+          <button id="focus-toggle-pause" class="ghost-btn" type="button">Pause</button>
+          <label class="control">
+            <span>Quality</span>
+            <select id="focus-quality">
+              <option value="focused">Focused</option>
+              <option value="ok">Okay</option>
+              <option value="distracted">Distracted</option>
+            </select>
+          </label>
+        </div>
+        <p class="muted focus-hints">Shortcuts: Space pause/resume, Ctrl/Cmd+Enter done, Shift+Enter partial</p>
+        <label class="control center-control">
+          <span>Interruption/Outcome Note</span>
+          <input id="focus-reason" type="text" placeholder="Optional reason for partial/reschedule" />
+        </label>
+        <div class="row-wrap center">
+          <button id="focus-complete" class="success-btn" type="button">Done</button>
+          <button id="focus-partial" class="warn-btn" type="button">Partial</button>
+          <button id="focus-reschedule" class="danger-btn" type="button">Reschedule</button>
+        </div>
+      </div>
+    </section>
+
+    <main class="app-shell">
+      <div id="status-message" class="status-message hidden" role="status" data-tone="info">
+        <span id="status-indicator" class="status-indicator" aria-hidden="true">INFO</span>
+        <span id="status-text"></span>
+        <button id="status-undo" class="ghost-btn hidden" type="button">Undo</button>
+      </div>
+      <aside class="desktop-sidebar" aria-label="Desktop navigation">
+        <div class="desktop-sidebar-brand">
+          <div class="desktop-sidebar-logo">F</div>
+          <div class="desktop-sidebar-brand-copy">
+            <strong>FocusOS</strong>
+            <small>Student Operating System</small>
+          </div>
+        </div>
+        <div class="desktop-sidebar-section">
+          <p class="desktop-sidebar-heading">Main</p>
+          <button data-view="home" class="nav-btn desktop-side-link is-active" type="button"><span class="desktop-sidebar-icon" data-lucide="house"></span><span class="desktop-sidebar-label">Home</span></button>
+          <button data-view="plan" class="nav-btn desktop-side-link" type="button"><span class="desktop-sidebar-icon" data-lucide="check-check"></span><span class="desktop-sidebar-label">Plan</span></button>
+          <button data-view="calendar" class="nav-btn desktop-side-link" type="button"><span class="desktop-sidebar-icon" data-lucide="calendar-days"></span><span class="desktop-sidebar-label">Calendar</span></button>
+          <button data-view="schedule" class="nav-btn desktop-side-link" type="button"><span class="desktop-sidebar-icon" data-lucide="clock-3"></span><span class="desktop-sidebar-label">Schedule</span></button>
+          <button data-view="analytics" class="nav-btn desktop-side-link" type="button"><span class="desktop-sidebar-icon" data-lucide="chart-column"></span><span class="desktop-sidebar-label">Stats</span></button>
+        </div>
+        <div class="desktop-sidebar-section">
+          <p class="desktop-sidebar-heading">Tools</p>
+          <button data-view="smart" class="nav-btn desktop-side-link" type="button"><span class="desktop-sidebar-icon" data-lucide="sparkles"></span><span class="desktop-sidebar-label">Smart Hub</span></button>
+          <button id="desktop-settings-link" class="desktop-side-link desktop-utility-link" type="button"><span class="desktop-sidebar-icon" data-lucide="sliders-horizontal"></span><span class="desktop-sidebar-label">Settings</span></button>
+        </div>
+        <button id="desktop-profile-link" class="desktop-profile-row" type="button">
+          <span id="desktop-profile-avatar" class="desktop-profile-avatar">G</span>
+          <img id="desktop-profile-image" class="desktop-profile-image hidden" alt="Profile avatar" />
+          <span class="desktop-profile-copy">
+            <strong id="desktop-profile-name">Guest</strong>
+            <small id="desktop-profile-meta">Student workspace</small>
+          </span>
+        </button>
+      </aside>
+      <div class="desktop-main">
+      <header class="top-bar">
+        <div class="brand-lockup">
+          <div class="brand-row">
+            <p class="brand-kicker">FocusOS</p>
+            <span class="brand-tag">Student OS</span>
+          </div>
+          <h1 id="page-title">Home</h1>
+          <p id="page-subtitle" class="page-subtitle">Your focus cockpit for today.</p>
+        </div>
+        <div class="top-bar-meta">
+          <span id="desktop-week-badge" class="desktop-status-badge">Week 12</span>
+        </div>
+        <nav class="desktop-site-nav" aria-label="Primary">
+          <button data-view="home" class="nav-btn desktop-nav-btn is-active" type="button">Home</button>
+          <button data-view="plan" class="nav-btn desktop-nav-btn" type="button">Plan</button>
+          <button data-view="calendar" class="nav-btn desktop-nav-btn" type="button">Calendar</button>
+          <button data-view="schedule" class="nav-btn desktop-nav-btn" type="button">Schedule</button>
+          <button data-view="analytics" class="nav-btn desktop-nav-btn" type="button">Stats</button>
+          <button data-view="smart" class="nav-btn desktop-nav-btn" type="button">Smart</button>
+          <button data-view="profile" class="nav-btn desktop-nav-btn" type="button">Profile</button>
+        </nav>
+        <div class="top-actions">
+          <button id="desktop-add-course" class="ghost-btn desktop-action-btn" type="button">+ Add Course</button>
+          <button id="desktop-export-json" class="ghost-btn desktop-action-btn" type="button">Export JSON</button>
+          <button id="top-account-chip" class="ghost-btn top-account-chip hidden" type="button">
+            <span id="top-account-avatar" class="top-account-avatar">G</span>
+            <span id="top-account-label">Guest</span>
+          </button>
+          <button id="command-shortcut" class="ghost-btn shortcut-btn" type="button">⌘K</button>
+          <button id="spaces-open" class="ghost-btn icon-btn" type="button">
+            <span data-lucide="panel-left-open"></span>
+          </button>
+          <button id="theme-toggle" class="ghost-btn icon-btn" type="button">
+            <span data-lucide="moon-star"></span>
+          </button>
+        </div>
+      </header>
+      <div class="desktop-scroll-area">
+      <aside id="context-rail" class="context-rail">
+        <article class="card">
+          <h2><span class="title-icon" data-lucide="radar"></span>Control Center</h2>
+          <p id="rail-summary" class="muted"></p>
+          <ul id="rail-items" class="clean-list"></ul>
+        </article>
+      </aside>
+
+      <section id="view-home" class="view is-active">
+        <div class="desktop-home-workspace">
+          <div class="desktop-home-left">
+            <article class="desktop-card desktop-metrics-card">
+              <div class="desktop-metrics-grid">
+                <div class="desktop-metric"><span>Done Tasks</span><strong id="desktop-done-tasks">0</strong></div>
+                <div class="desktop-metric"><span>Pending</span><strong id="desktop-pending-tasks">0</strong></div>
+                <div class="desktop-metric"><span>Overdue</span><strong id="desktop-overdue-tasks">0</strong></div>
+                <div class="desktop-metric"><span>Focus 7d</span><strong id="desktop-focus-seven">0m</strong></div>
+              </div>
+            </article>
+            <article class="desktop-card">
+              <div class="desktop-card-head">
+                <h2>Core Signals</h2>
+                <span class="desktop-card-meta">Real-time progress</span>
+              </div>
+              <div class="desktop-progress-stack">
+                <div class="desktop-progress-item">
+                  <div class="desktop-progress-copy"><strong>Task completion</strong><span id="desktop-task-completion-label">0%</span></div>
+                  <div class="desktop-progress-track"><span id="desktop-task-completion-bar"></span></div>
+                </div>
+                <div class="desktop-progress-item">
+                  <div class="desktop-progress-copy"><strong>Schedule adherence</strong><span id="desktop-schedule-adherence-label">0%</span></div>
+                  <div class="desktop-progress-track"><span id="desktop-schedule-adherence-bar"></span></div>
+                </div>
+                <div class="desktop-progress-item">
+                  <div class="desktop-progress-copy"><strong>Deadline risk</strong><span id="desktop-deadline-risk-label">0%</span></div>
+                  <div class="desktop-progress-track"><span id="desktop-deadline-risk-bar"></span></div>
+                </div>
+              </div>
+            </article>
+            <article class="desktop-card">
+              <div class="desktop-card-head">
+                <h2>Courses</h2>
+                <span class="desktop-card-meta">Synced from Profile</span>
+              </div>
+              <ul id="desktop-course-list" class="desktop-simple-list"></ul>
+            </article>
+          </div>
+          <aside class="desktop-home-right">
+            <article class="desktop-card">
+              <div class="desktop-card-head">
+                <h2>Weekly consistency</h2>
+                <span id="desktop-consistency-badge" class="desktop-pill">0%</span>
+              </div>
+              <div class="desktop-consistency-row">
+                <div id="desktop-consistency-ring" class="desktop-consistency-ring"><strong id="desktop-consistency-label">0%</strong></div>
+                <div class="desktop-stat-rows">
+                  <div class="desktop-stat-row"><span>Focus minutes</span><strong id="desktop-consistency-focus">0m</strong></div>
+                  <div class="desktop-stat-row"><span>Weekly target</span><strong id="desktop-consistency-target">0m</strong></div>
+                  <div class="desktop-stat-row"><span>Current streak</span><strong id="desktop-consistency-streak">0d</strong></div>
+                </div>
+              </div>
+            </article>
+            <article class="desktop-card">
+              <div class="desktop-card-head">
+                <h2>Smart Hub</h2>
+                <span class="desktop-card-meta">Recommended next actions</span>
+              </div>
+              <ul id="desktop-smart-list" class="desktop-smart-list"></ul>
+            </article>
+            <article class="desktop-card">
+              <div class="desktop-card-head">
+                <h2>Today's schedule</h2>
+                <span class="desktop-card-meta">Classes and room context</span>
+              </div>
+              <ul id="desktop-today-schedule" class="desktop-simple-list"></ul>
+            </article>
+          </aside>
+        </div>
+        <article class="card hero-card focus-now-card">
+          <div class="hero-head">
+            <div>
+              <p class="muted">Good Day,</p>
+              <h2 id="home-profile-name">Guest</h2>
+              <small id="home-profile-email" class="muted hidden"></small>
+            </div>
+            <div class="hero-meta">
+              <span id="home-streak-pill" class="streak-pill">0d</span>
+              <span class="avatar-pill" id="home-avatar-letter">G</span>
+              <img id="home-avatar-image" class="avatar-image hidden" alt="Profile avatar" />
+            </div>
+          </div>
+          <div class="level-strip">
+            <span class="level-tag">LVL 1</span>
+            <span id="home-level-meta">0 XP - 200 to next</span>
+          </div>
+          <div class="progress-track">
+            <div id="home-level-progress" class="progress-fill"></div>
+          </div>
+          <div class="stats-grid compact-stats">
+            <div class="stat-box">
+              <span>Study Time</span>
+              <strong id="home-focus-min">0m</strong>
+            </div>
+            <div class="stat-box">
+              <span>Streak</span>
+              <strong id="home-streak">0d</strong>
+            </div>
+            <div class="stat-box">
+              <span>Done</span>
+              <strong id="home-xp">0</strong>
+            </div>
+            <div class="stat-box">
+              <span>Overdue</span>
+              <strong id="home-overdue">0</strong>
+            </div>
+          </div>
+          <div class="focus-now-head">
+            <h3>Here&apos;s what to focus on right now</h3>
+            <p id="today-summary" class="muted"></p>
+          </div>
+          <form id="focus-start-form" class="row-wrap">
+            <label class="control">
+              <span>Task</span>
+              <select id="focus-task"></select>
+            </label>
+            <label class="control">
+              <span>Duration</span>
+              <select id="focus-duration">
+                <option value="25">25m</option>
+                <option value="45">45m</option>
+                <option value="60">60m</option>
+                <option value="90">90m</option>
+              </select>
+            </label>
+            <button class="primary-btn focus-cta" type="submit">Start Focus Session</button>
+          </form>
+        </article>
+        <div class="home-desktop-rail">
+          <article class="card signal-card">
+            <div class="title-row">
+              <h2><span class="title-icon" data-lucide="radar"></span>Signal Center</h2>
+              <span id="home-signal-count" class="score-badge">0 live</span>
+            </div>
+            <ul id="signal-list" class="clean-list"></ul>
+          </article>
+
+          <article class="card quick-card minimal-actions">
+            <h2><span class="title-icon" data-lucide="zap"></span>Quick Spaces</h2>
+            <div class="quick-grid">
+              <button class="quick-tile q-plan" data-view-jump="plan" type="button"><span data-lucide="check-check"></span>Plan</button>
+              <button class="quick-tile q-sch" data-view-jump="schedule" type="button"><span data-lucide="clock-3"></span>Schedule</button>
+              <button class="quick-tile q-ana" data-view-jump="analytics" type="button"><span data-lucide="chart-column"></span>Progress</button>
+            </div>
+          </article>
+
+          <ul id="home-top-tasks" class="clean-list hidden"></ul>
+          <ul id="proactive-list" class="clean-list hidden"></ul>
+
+          <article id="exam-mode-panel" class="card exam-mode-card hidden">
+            <h2><span class="title-icon" data-lucide="siren"></span>Exam Week Mode</h2>
+            <p class="muted">Stay calm. Prioritize the highest impact blocks first.</p>
+            <ul id="exam-priority-list" class="clean-list"></ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="view-plan" class="view">
+        <article class="card plan-create-card">
+          <h2><span class="title-icon" data-lucide="list-plus"></span>Create Task</h2>
+          <form id="task-form" class="grid-two">
+            <label class="control grid-full">
+              <span>Title</span>
+              <input required id="task-title" type="text" placeholder="Study calculus chapter 4" />
+            </label>
+            <label class="control">
+              <span>Priority</span>
+              <select id="task-priority">
+                <option value="high">High</option>
+                <option value="medium" selected>Medium</option>
+                <option value="low">Low</option>
+              </select>
+            </label>
+            <label class="control">
+              <span>Estimate (min)</span>
+              <input id="task-estimate" type="number" min="15" step="5" value="45" />
+            </label>
+            <label class="control">
+              <span>Due Date</span>
+              <input id="task-due" type="date" />
+            </label>
+            <label class="control">
+              <span>Course</span>
+              <select id="task-course"></select>
+            </label>
+            <button class="primary-btn grid-full" type="submit">Add Task</button>
+          </form>
+        </article>
+
+        <article class="card plan-list-card">
+          <h2><span class="title-icon" data-lucide="list-checks"></span>Tasks</h2>
+          <div class="row-wrap">
+            <button class="chip is-active" data-filter="all" type="button">All</button>
+            <button class="chip" data-filter="high" type="button">High</button>
+            <button class="chip" data-filter="medium" type="button">Medium</button>
+            <button class="chip" data-filter="low" type="button">Low</button>
+            <button class="chip" data-filter="done" type="button">Done</button>
+          </div>
+          <ul id="task-list" class="clean-list"></ul>
+        </article>
+      </section>
+
+      <section id="view-calendar" class="view">
+        <div class="calendar-desktop-sidebar">
+          <article class="card cal-snapshot-card">
+            <div class="cal-hero-band">
+              <div class="cal-hero-copy">
+                <span class="tt-kicker">Calendar Control</span>
+                <h2><span class="title-icon" data-lucide="calendar-heart"></span>Events & Deadlines</h2>
+                <p class="muted">Track exams, deadlines, and important dates in the same calm workspace as your timetable.</p>
+              </div>
+              <div class="stats-grid compact-stats cal-hero-stats">
+                <div class="stat-box">
+                  <span>Total</span>
+                  <strong id="cal-total">0</strong>
+                </div>
+                <div class="stat-box">
+                  <span>Upcoming</span>
+                  <strong id="cal-upcoming">0</strong>
+                </div>
+                <div class="stat-box">
+                  <span>Past</span>
+                  <strong id="cal-past">0</strong>
+                </div>
+                <div class="stat-box">
+                  <span>Urgent</span>
+                  <strong id="cal-urgent">0</strong>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="card cal-add-card">
+            <div class="title-row">
+              <h2><span class="title-icon" data-lucide="calendar-plus"></span>Event Composer</h2>
+              <span id="event-form-chip" class="score-badge">Ready</span>
+            </div>
+            <div class="event-form-shell">
+              <div class="event-form-preview" id="event-form-preview">
+                Choose a title, date, and event type to preview this calendar card.
+              </div>
+              <form id="event-form" class="grid-two event-form-grid">
+                <div class="class-picker-group grid-full">
+                  <span class="class-picker-label">Event type</span>
+                  <div class="class-chip-row" id="event-type-chips">
+                    <button class="class-chip is-active" data-event-type="exam" type="button">Exam</button>
+                    <button class="class-chip" data-event-type="deadline" type="button">Deadline</button>
+                    <button class="class-chip" data-event-type="class" type="button">Class</button>
+                    <button class="class-chip" data-event-type="other" type="button">Other</button>
+                  </div>
+                </div>
+                <label class="control visually-hidden-control">
+                  <span>Type</span>
+                  <select id="event-type">
+                    <option value="exam">Exam</option>
+                    <option value="deadline">Deadline</option>
+                    <option value="class">Class</option>
+                    <option value="other">Other</option>
+                  </select>
+                </label>
+                <label class="control grid-full">
+                  <span>Title</span>
+                  <input required id="event-title" type="text" placeholder="Physics Midterm" />
+                </label>
+                <label class="control">
+                  <span>Date</span>
+                  <input required id="event-date" type="date" />
+                </label>
+                <div class="event-form-actions control">
+                  <span>&nbsp;</span>
+                  <button class="primary-btn" type="submit">Save Event</button>
+                </div>
+              </form>
+            </div>
+          </article>
+          <article class="card cal-list-card">
+            <h2><span class="title-icon" data-lucide="calendar-check-2"></span>Upcoming</h2>
+            <ul id="event-list" class="clean-list"></ul>
+          </article>
+        </div>
+        <article class="card timetable-card">
+          <div class="title-row">
+            <h2><span class="title-icon" data-lucide="calendar-days"></span>Smart Timetable <span id="tt-session-count" class="session-count">0 sessions</span></h2>
+            <button id="class-submit-top" class="primary-btn" type="button">Add Class</button>
+          </div>
+          <div class="tt-hero-band">
+            <div class="tt-hero-copy">
+              <span class="tt-kicker">Academic Flow</span>
+              <p id="tt-weekly-summary" class="muted">Classes auto-organize into your weekly map.</p>
+            </div>
+            <div class="tt-hero-stats">
+              <span id="tt-course-state" class="timetable-pill">0 linked courses</span>
+              <button id="class-submit-quick" class="primary-btn" type="button">+ Add Class Session</button>
+            </div>
+          </div>
+          <div class="tt-workspace">
+            <section class="tt-main-stack">
+              <div class="timetable-toolbar">
+                <div class="row-wrap timetable-nav-row">
+                  <button id="tt-prev-week" class="ghost-btn" type="button">Previous Week</button>
+                  <button id="tt-today-week" class="ghost-btn" type="button">This Week</button>
+                  <button id="tt-next-week" class="ghost-btn" type="button">Next Week</button>
+                </div>
+                <small id="tt-week-label" class="muted"></small>
+              </div>
+              <section class="tt-agenda-shell">
+                <div id="timetable-grid" class="timetable-grid"></div>
+              </section>
+              <div id="class-detail-backdrop" class="class-detail-backdrop hidden" aria-hidden="true"></div>
+              <aside id="class-detail-sheet" class="class-detail-sheet hidden" aria-hidden="true" aria-label="Class details">
+                <div class="class-detail-sheet-inner">
+                  <button id="class-detail-close" class="class-detail-close" type="button" aria-label="Close class details">
+                    <span class="class-detail-handle" aria-hidden="true"></span>
+                  </button>
+                  <div id="class-detail-content" class="class-detail-content"></div>
+                </div>
+              </aside>
+              <details id="timetable-insights-panel" class="timetable-panel">
+                <summary>
+                  <span>Warnings & Suggestions</span>
+                  <small>See attendance risk and gap-study prompts.</small>
+                </summary>
+                <div class="timetable-insight-grid">
+                  <article class="item-row">
+                    <div class="item-head">
+                      <strong>Smart Warnings</strong>
+                    </div>
+                    <ul id="tt-warnings" class="clean-list"></ul>
+                  </article>
+                  <article class="item-row">
+                    <div class="item-head">
+                      <strong>Gap Study Suggestions</strong>
+                    </div>
+                    <ul id="tt-suggestions" class="clean-list"></ul>
+                  </article>
+                </div>
+              </details>
+              <details id="class-list-panel" class="timetable-panel">
+                <summary>
+                  <span>Manage Class Sessions</span>
+                  <small>Attendance, recovery, study launch, and delete controls.</small>
+                </summary>
+                <ul id="class-list" class="clean-list"></ul>
+              </details>
+            </section>
+            <aside class="tt-composer-rail">
+              <details id="class-form-panel" class="timetable-panel tt-composer-panel" open>
+                <summary>
+                  <span>Add Class Session</span>
+                  <small>Build the exact class block you want FocusOS to protect.</small>
+                </summary>
+                <div class="class-form-shell">
+                  <div class="class-form-head">
+                    <div>
+                      <strong>Class Composer</strong>
+                      <small class="muted">Build a clean class block that syncs with your timetable, attendance, and study flow.</small>
+                    </div>
+                    <div id="class-form-preview" class="class-form-preview">Pick a course, time, and day to preview the session.</div>
+                  </div>
+                  <form id="class-form" class="grid-two class-form-grid">
+                <div class="class-form-section grid-full">
+                  <div class="class-form-section-head">
+                    <strong>Core Setup</strong>
+                    <small class="muted">Start with the class identity and timing.</small>
+                  </div>
+                  <div class="class-visual-grid">
+                    <div class="class-picker-group">
+                      <span class="class-picker-label">Pick day</span>
+                      <div class="class-chip-row" id="class-day-chips">
+                        <button class="class-chip is-active" data-class-day="1" type="button">Mon</button>
+                        <button class="class-chip" data-class-day="2" type="button">Tue</button>
+                        <button class="class-chip" data-class-day="3" type="button">Wed</button>
+                        <button class="class-chip" data-class-day="4" type="button">Thu</button>
+                        <button class="class-chip" data-class-day="5" type="button">Fri</button>
+                        <button class="class-chip" data-class-day="6" type="button">Sat</button>
+                        <button class="class-chip" data-class-day="0" type="button">Sun</button>
+                      </div>
+                    </div>
+                    <div class="class-picker-group">
+                      <span class="class-picker-label">Schedule mode</span>
+                      <div class="class-chip-row" id="class-repeat-chips">
+                        <button class="class-chip is-active" data-class-repeat="weekly" type="button">Weekly</button>
+                        <button class="class-chip" data-class-repeat="oneoff" type="button">One-off</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="grid-two">
+                    <label class="control">
+                      <span>Course</span>
+                      <select id="class-course"></select>
+                    </label>
+                    <label class="control">
+                      <span>Class Label</span>
+                      <input id="class-name" type="text" placeholder="Lecture / Lab" />
+                    </label>
+                    <label class="control visually-hidden-control">
+                      <span>Day</span>
+                      <select id="class-day">
+                        <option value="1">Monday</option>
+                        <option value="2">Tuesday</option>
+                        <option value="3">Wednesday</option>
+                        <option value="4">Thursday</option>
+                        <option value="5">Friday</option>
+                        <option value="6">Saturday</option>
+                        <option value="0">Sunday</option>
+                      </select>
+                    </label>
+                    <label class="control visually-hidden-control">
+                      <span>Schedule Type</span>
+                      <select id="class-repeat-mode">
+                        <option value="weekly" selected>Weekly repeating</option>
+                        <option value="oneoff">One-off class</option>
+                      </select>
+                    </label>
+                    <label class="control">
+                      <span>Start Time</span>
+                      <input id="class-start-time" type="time" required />
+                    </label>
+                    <label class="control">
+                      <span>End Time</span>
+                      <input id="class-end-time" type="time" required />
+                    </label>
+                    <label id="class-oneoff-wrap" class="control grid-full">
+                      <span>One-off Date</span>
+                      <input id="class-oneoff-date" type="date" />
+                    </label>
+                  </div>
+                </div>
+                <div class="class-form-section grid-full">
+                  <div class="class-form-section-head">
+                    <strong>Context & Reminders</strong>
+                    <small class="muted">Add the details that make reminders and recovery smarter.</small>
+                  </div>
+                  <div class="class-visual-grid">
+                    <div class="class-picker-group">
+                      <span class="class-picker-label">Reminder</span>
+                      <div class="class-chip-row" id="class-reminder-chips">
+                        <button class="class-chip" data-class-reminder="15" type="button">15m</button>
+                        <button class="class-chip is-active" data-class-reminder="30" type="button">30m</button>
+                        <button class="class-chip" data-class-reminder="45" type="button">45m</button>
+                        <button class="class-chip" data-class-reminder="60" type="button">60m</button>
+                      </div>
+                    </div>
+                    <div class="class-picker-group">
+                      <span class="class-picker-label">Accent color</span>
+                      <div class="class-swatch-row" id="class-color-swatches">
+                        <button class="class-swatch is-active" data-class-color="#57a3ff" style="--swatch:#57a3ff" type="button" aria-label="Blue"></button>
+                        <button class="class-swatch" data-class-color="#0be7a4" style="--swatch:#0be7a4" type="button" aria-label="Mint"></button>
+                        <button class="class-swatch" data-class-color="#ff8a5b" style="--swatch:#ff8a5b" type="button" aria-label="Orange"></button>
+                        <button class="class-swatch" data-class-color="#c084fc" style="--swatch:#c084fc" type="button" aria-label="Lavender"></button>
+                        <button class="class-swatch" data-class-color="#ffd166" style="--swatch:#ffd166" type="button" aria-label="Gold"></button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="grid-two">
+                    <label class="control">
+                      <span>Venue</span>
+                      <input id="class-venue" type="text" placeholder="Hall A2" />
+                    </label>
+                    <label class="control">
+                      <span>Lecturer</span>
+                      <input id="class-lecturer" type="text" placeholder="Dr. Mensah" />
+                    </label>
+                    <label class="control">
+                      <span>Credit Hours</span>
+                      <input id="class-credit-hours" type="number" min="1" max="8" step="1" value="3" />
+                    </label>
+                    <label class="control visually-hidden-control">
+                      <span>Reminder Before Class</span>
+                      <select id="class-reminder">
+                        <option value="15">15 mins</option>
+                        <option value="30" selected>30 mins</option>
+                        <option value="45">45 mins</option>
+                        <option value="60">60 mins</option>
+                      </select>
+                    </label>
+                    <label class="control class-color-control visually-hidden-control">
+                      <span>Color Code</span>
+                      <input id="class-color" type="color" value="#57a3ff" />
+                    </label>
+                  </div>
+                </div>
+                <div class="class-form-actions grid-full">
+                  <button class="ghost-btn" id="class-reset" type="button">Reset</button>
+                  <button class="primary-btn" id="class-save" type="submit">Save Class Session</button>
+                </div>
+                  </form>
+                </div>
+              </details>
+            </aside>
+          </div>
+        </article>
+      </section>
+
+      <section id="view-schedule" class="view">
+        <article class="card schedule-snapshot-card">
+          <h2><span class="title-icon" data-lucide="sun-dim"></span>Day Snapshot</h2>
+          <div class="stats-grid compact-stats">
+            <div class="stat-box">
+              <span>Today</span>
+              <strong id="sch-today-count">0</strong>
+            </div>
+            <div class="stat-box">
+              <span>Completed</span>
+              <strong id="sch-done-count">0</strong>
+            </div>
+            <div class="stat-box">
+              <span>Planned Min</span>
+              <strong id="sch-planned-min">0</strong>
+            </div>
+            <div class="stat-box">
+              <span>Next Up</span>
+              <strong id="sch-next-up">None</strong>
+            </div>
+          </div>
+        </article>
+        <article class="card schedule-add-card">
+          <h2><span class="title-icon" data-lucide="blocks"></span>Time Block</h2>
+          <form id="schedule-form" class="grid-two">
+            <label class="control grid-full">
+              <span>Task</span>
+              <select id="schedule-task"></select>
+            </label>
+            <label class="control">
+              <span>Start</span>
+              <input required id="schedule-start" type="datetime-local" />
+            </label>
+            <label class="control">
+              <span>Duration (min)</span>
+              <input id="schedule-duration" type="number" min="15" step="5" value="45" />
+            </label>
+            <button class="primary-btn grid-full" type="submit">Add Block</button>
+          </form>
+        </article>
+        <article class="card schedule-list-card">
+          <details class="fold-card">
+            <summary class="fold-summary">
+              <span class="fold-title"><span class="title-icon" data-lucide="square-stack"></span>Blocks</span>
+              <small>Open your scheduled blocks only when you need them.</small>
+            </summary>
+            <div class="fold-body">
+              <ul id="schedule-list" class="clean-list"></ul>
+            </div>
+          </details>
+        </article>
+      </section>
+
+      <section id="view-analytics" class="view">
+        <article class="card analytics-head-card">
+          <div class="title-row">
+            <h2><span class="title-icon" data-lucide="activity"></span>Progress View</h2>
+            <span id="a-score-badge" class="score-badge">Score 0%</span>
+          </div>
+          <div class="smart-tabs analytics-tabs">
+            <button class="smart-tab is-active" data-analytics-tab="progress" type="button">Progress</button>
+            <button class="smart-tab" data-analytics-tab="insights" type="button">Insights</button>
+            <button class="smart-tab" data-analytics-tab="history" type="button">History</button>
+          </div>
+        </article>
+        <div class="analytics-panel is-active" data-analytics-panel="progress">
+          <article class="card analytics-hero-ring-card">
+            <h2><span class="title-icon" data-lucide="activity"></span>Consistency</h2>
+            <div class="analytics-ring-wrap">
+              <svg viewBox="0 0 120 120" class="analytics-ring" aria-hidden="true">
+                <circle cx="60" cy="60" r="52" class="focus-ring-track"></circle>
+                <circle cx="60" cy="60" r="52" class="focus-ring-progress" id="a-consistency-ring"></circle>
+              </svg>
+              <div class="analytics-ring-label">
+                <strong id="a-consistency-label">0%</strong>
+                <small class="muted">Weekly consistency</small>
+              </div>
+            </div>
+          </article>
+          <article class="card analytics-snap-card">
+            <div class="stats-grid">
+              <div class="stat-box"><span>Done Tasks</span><strong id="a-done">0</strong></div>
+              <div class="stat-box"><span>Pending</span><strong id="a-pending">0</strong></div>
+              <div class="stat-box"><span>Overdue</span><strong id="a-overdue">0</strong></div>
+              <div class="stat-box"><span>Focus 7d</span><strong id="a-focus7">0m</strong></div>
+            </div>
+          </article>
+          <article class="card analytics-rates-card">
+            <h2><span class="title-icon" data-lucide="gauge"></span>Core Signals</h2>
+            <p id="a-completion" class="metric"></p>
+            <div class="mini-progress"><div id="a-completion-bar" class="mini-progress-fill"></div></div>
+            <p id="a-adherence" class="metric"></p>
+            <div class="mini-progress"><div id="a-adherence-bar" class="mini-progress-fill"></div></div>
+            <p id="a-risk" class="metric"></p>
+            <div class="mini-progress"><div id="a-risk-bar" class="mini-progress-fill"></div></div>
+          </article>
+          <article class="card analytics-trend-card">
+            <h2><span class="title-icon" data-lucide="chart-no-axes-column"></span>Study Trend (7 Days)</h2>
+            <canvas id="a-weekly-chart" height="180"></canvas>
+          </article>
+        </div>
+        <div class="analytics-panel" data-analytics-panel="insights">
+          <article class="card analytics-chart-card">
+            <h2><span class="title-icon" data-lucide="pie-chart"></span>Task Distribution</h2>
+            <div class="chart-grid">
+              <canvas id="a-task-chart" height="180"></canvas>
+              <canvas id="a-priority-chart" height="180"></canvas>
+            </div>
+          </article>
+          <article class="card analytics-insight-card">
+            <h2><span class="title-icon" data-lucide="sparkles"></span>Smart Insights</h2>
+            <ul id="a-insight-list" class="clean-list"></ul>
+          </article>
+          <article class="card analytics-review-card">
+            <h2><span class="title-icon" data-lucide="notebook-pen"></span>Weekly Review</h2>
+            <p id="a-weekly-review" class="muted"></p>
+            <button id="a-generate-plan" class="primary-btn" type="button">Generate Next-Week Plan</button>
+          </article>
+        </div>
+        <div class="analytics-panel" data-analytics-panel="history">
+          <article class="card analytics-history-card">
+            <details class="fold-card">
+              <summary class="fold-summary">
+                <span class="fold-title"><span class="title-icon" data-lucide="history"></span>Recent Sessions</span>
+                <small>Expand to review recent focus history.</small>
+              </summary>
+              <div class="fold-body">
+                <ul id="a-session-history" class="clean-list"></ul>
+              </div>
+            </details>
+          </article>
+        </div>
+      </section>
+
+      <section id="view-smart" class="view">
+        <article class="card smart-main-card">
+          <h2><span class="title-icon" data-lucide="sparkles"></span>Smart Hub</h2>
+          <p class="muted">Action recommendations based on your real data.</p>
+          <div class="smart-tabs">
+            <button class="smart-tab is-active" data-smart-tab="overview" type="button">Overview</button>
+            <button class="smart-tab" data-smart-tab="planner" type="button">Planner</button>
+            <button class="smart-tab" data-smart-tab="wellness" type="button">Wellness</button>
+            <button class="smart-tab" data-smart-tab="gpa" type="button">GPA</button>
+          </div>
+          <div class="smart-panel is-active" data-smart-panel="overview">
+            <ul id="smart-list" class="clean-list"></ul>
+          </div>
+          <div class="smart-panel" data-smart-panel="planner">
+            <ul id="smart-planner-list" class="clean-list"></ul>
+          </div>
+          <div class="smart-panel" data-smart-panel="wellness">
+            <div class="wellness-check">
+              <p class="muted">Daily Mood Check-In</p>
+              <div class="row-wrap">
+                <button data-mood="great" class="chip" type="button">Great</button>
+                <button data-mood="okay" class="chip" type="button">Okay</button>
+                <button data-mood="tired" class="chip" type="button">Tired</button>
+              </div>
+              <small id="wellness-last-mood" class="muted"></small>
+            </div>
+            <ul id="smart-wellness-list" class="clean-list"></ul>
+          </div>
+          <div class="smart-panel" data-smart-panel="gpa">
+            <article class="item-row gpa-head">
+              <div class="item-head">
+                <strong>Smart GPA Calculator</strong>
+                <span id="gpa-score-chip">Ready</span>
+              </div>
+              <small class="muted">Set once, then automatic semester + cumulative tracking.</small>
+            </article>
+            <div id="gpa-setup" class="grid-two">
+              <label class="control">
+                <span>Grading System</span>
+                <select id="gpa-scale-select">
+                  <option value="ug">University of Ghana (UG)</option>
+                  <option value="knust">KNUST</option>
+                  <option value="us-4">4.0 Scale (US/Canada)</option>
+                  <option value="uk-percentage">UK Percentage</option>
+                  <option value="custom">Custom</option>
+                </select>
+              </label>
+              <label class="control">
+                <span>Target GPA / Mark</span>
+                <input id="gpa-target" type="number" min="0" max="100" step="0.01" value="3.5" />
+              </label>
+              <label class="control">
+                <span>Current Cumulative GPA/Mark</span>
+                <input id="gpa-current" type="number" min="0" max="100" step="0.01" value="0" />
+              </label>
+              <label class="control">
+                <span>Total Credits Completed</span>
+                <input id="gpa-current-credits" type="number" min="0" max="600" step="1" value="0" />
+              </label>
+              <label class="control grid-full">
+                <span>Custom Scale Rows (example: A:80-100:4.0, B+:75-79:3.5)</span>
+                <input id="gpa-custom-scale" type="text" placeholder="A:80-100:4.0, B+:75-79:3.5, ..." />
+              </label>
+              <button id="gpa-complete-setup" class="primary-btn grid-full" type="button">Complete GPA Setup</button>
+            </div>
+            <div class="row-wrap">
+              <button id="gpa-apply-custom" class="ghost-btn" type="button">Apply Custom Scale</button>
+              <button id="gpa-reset-setup" class="ghost-btn" type="button">Reset Setup</button>
+              <small id="gpa-summary" class="muted"></small>
+            </div>
+            <article class="item-row">
+              <div class="item-head">
+                <strong>Semester Workspace</strong>
+                <span id="gpa-semester-gpa">Semester 0.00</span>
+              </div>
+              <div class="grid-two">
+                <label class="control">
+                  <span>New Semester</span>
+                  <input id="gpa-semester-name" type="text" placeholder="Semester 1 - 2026" />
+                </label>
+                <div class="control">
+                  <span>&nbsp;</span>
+                  <button id="gpa-add-semester" class="primary-btn" type="button">Add Semester</button>
+                </div>
+                <label class="control grid-full">
+                  <span>Active Semester</span>
+                  <select id="gpa-semester-select"></select>
+                </label>
+              </div>
+            </article>
+            <article class="item-row">
+              <h3>Add Course Record</h3>
+              <form id="gpa-course-form" class="grid-two">
+                <label class="control">
+                  <span>Link Existing Course</span>
+                  <select id="gpa-course-link"></select>
+                </label>
+                <label class="control">
+                  <span>Course Name</span>
+                  <input id="gpa-course-name" type="text" placeholder="Calculus I" />
+                </label>
+                <label class="control">
+                  <span>Credit Hours</span>
+                  <input id="gpa-course-credit" type="number" min="1" max="8" step="1" value="3" />
+                </label>
+                <label class="control">
+                  <span>Grade Input Mode</span>
+                  <select id="gpa-grade-mode">
+                    <option value="score">Raw Score (%)</option>
+                    <option value="letter">Letter Grade</option>
+                  </select>
+                </label>
+                <label class="control">
+                  <span>Raw Score</span>
+                  <input id="gpa-grade-score" type="number" min="0" max="100" step="0.01" />
+                </label>
+                <label class="control">
+                  <span>Letter Grade</span>
+                  <select id="gpa-grade-letter"></select>
+                </label>
+                <button class="primary-btn grid-full" type="submit">Add Course To Semester</button>
+              </form>
+            </article>
+            <article class="item-row">
+              <h3>What-If Simulator</h3>
+              <div class="grid-two">
+                <label class="control">
+                  <span>Course</span>
+                  <select id="gpa-whatif-course"></select>
+                </label>
+                <label class="control">
+                  <span>Hypothetical Grade</span>
+                  <select id="gpa-whatif-grade"></select>
+                </label>
+              </div>
+              <small id="gpa-whatif-result" class="muted"></small>
+            </article>
+            <article class="item-row">
+              <h3>GPA Trend</h3>
+              <canvas id="gpa-trend-chart" height="170"></canvas>
+            </article>
+            <ul id="smart-gpa-list" class="clean-list"></ul>
+          </div>
+        </article>
+      </section>
+
+      <section id="view-profile" class="view">
+        <article class="card profile-main-card">
+          <h2><span class="title-icon" data-lucide="user-round"></span>Profile</h2>
+          <form id="profile-form" class="grid-two">
+            <label class="control">
+              <span>Name</span>
+              <input id="profile-name" type="text" />
+            </label>
+            <label class="control">
+              <span>Weekly Target (min)</span>
+              <input id="profile-weekly-target" type="number" min="60" step="30" value="300" />
+            </label>
+            <button class="primary-btn grid-full" type="submit">Save Profile</button>
+          </form>
+          <div id="profile-auth-identity" class="item-row profile-auth-identity hidden"></div>
+        </article>
+        <article class="card profile-course-card">
+          <details class="fold-card">
+            <summary class="fold-summary">
+              <span class="fold-title"><span class="title-icon" data-lucide="book-open-check"></span>Courses</span>
+              <small>Expand to manage course records and linked study data.</small>
+            </summary>
+            <div class="fold-body">
+              <form id="course-form" class="grid-two">
+                <label class="control grid-full">
+                  <span>Course Name</span>
+                  <input id="course-name" type="text" placeholder="Course name" required />
+                </label>
+                <label class="control">
+                  <span>Credit Hours</span>
+                  <input id="course-credit-hours" type="number" min="1" max="8" step="1" value="3" />
+                </label>
+                <label class="control">
+                  <span>Meetings / Week</span>
+                  <input id="course-meetings" type="number" min="1" max="7" step="1" value="2" />
+                </label>
+                <button class="primary-btn grid-full" type="submit">Add Course</button>
+              </form>
+              <ul id="course-list" class="clean-list"></ul>
+            </div>
+          </details>
+        </article>
+        <article class="card profile-account-card">
+          <div class="title-row">
+            <h2><span class="title-icon" data-lucide="database"></span>Account & Sync</h2>
+            <span id="auth-status-chip" class="score-badge">Local Mode</span>
+          </div>
+          <p id="auth-status-text" class="muted">FocusOS is running locally. Add Firebase config to enable sign-in and cloud sync.</p>
+          <small id="auth-sync-text" class="muted">No cloud account connected yet.</small>
+          <div class="row-wrap auth-actions">
+            <button id="auth-google-btn" class="primary-btn" type="button">Continue With Google</button>
+            <button id="auth-guest-btn" class="ghost-btn" type="button">Continue As Guest</button>
+            <button id="auth-sync-btn" class="ghost-btn" type="button">Sync Now</button>
+            <button id="auth-signout-btn" class="danger-btn hidden" type="button">Sign Out</button>
+          </div>
+        </article>
+        <article class="card profile-settings-card">
+          <details class="fold-card">
+            <summary class="fold-summary">
+              <span class="fold-title"><span class="title-icon" data-lucide="sliders-horizontal"></span>Settings</span>
+              <small>Expand to tune focus, reminders, and alerts.</small>
+            </summary>
+            <div class="fold-body">
+              <div class="settings-row">
+                <span>Focus Mode</span>
+                <button id="focus-mode-toggle" class="chip" type="button">Off</button>
+              </div>
+              <div class="settings-row">
+                <span>Break Reminder</span>
+                <select id="break-reminder-min">
+                  <option value="25">25m</option>
+                  <option value="45" selected>45m</option>
+                  <option value="60">60m</option>
+                </select>
+              </div>
+              <div class="settings-row settings-row-stack">
+                <div>
+                  <span>Notifications</span>
+                  <small id="notification-permission-status" class="muted">In-app signals active. Browser alerts not enabled.</small>
+                </div>
+                <button id="notification-permission-btn" class="ghost-btn" type="button">Enable Alerts</button>
+              </div>
+              <button id="save-settings" class="primary-btn" type="button">Save Settings</button>
+            </div>
+          </details>
+        </article>
+        <article class="card profile-data-card">
+          <details class="fold-card">
+            <summary class="fold-summary">
+              <span class="fold-title"><span class="title-icon" data-lucide="database"></span>Data & Backup</span>
+              <small>Expand for export, import, and recovery tools.</small>
+            </summary>
+            <div class="fold-body">
+              <p class="muted">Protect your progress with export/import backups.</p>
+              <div class="row-wrap">
+                <button id="export-data" class="primary-btn" type="button">Export JSON</button>
+                <button id="import-data-trigger" class="ghost-btn" type="button">Import JSON</button>
+                <button id="reset-data" class="danger-btn" type="button">Reset App Data</button>
+              </div>
+              <input id="import-data-file" type="file" accept="application/json" class="hidden" />
+            </div>
+          </details>
+        </article>
+      </section>
+      </div>
+      </div>
+    </main>
+
+    <nav class="bottom-nav">
+      <button data-view="home" class="nav-btn is-active" type="button"><span class="nav-icon" data-lucide="house"></span><span>Home</span></button>
+      <button data-view="plan" class="nav-btn" type="button"><span class="nav-icon" data-lucide="check-check"></span><span>Plan</span></button>
+      <button data-view="calendar" class="nav-btn" type="button"><span class="nav-icon" data-lucide="calendar-days"></span><span>Calendar</span></button>
+      <button data-view="schedule" class="nav-btn" type="button"><span class="nav-icon" data-lucide="clock-3"></span><span>Schedule</span></button>
+      <button data-view="analytics" class="nav-btn" type="button"><span class="nav-icon" data-lucide="chart-column"></span><span>Stats</span></button>
+      <button data-view="smart" class="nav-btn" type="button"><span class="nav-icon" data-lucide="sparkles"></span><span>Smart</span></button>
+      <button data-view="profile" class="nav-btn" type="button"><span class="nav-icon" data-lucide="user-round"></span><span>Profile</span></button>
+    </nav>
+
+  </body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "Bash(taskkill *)",
+      "Bash(timeout *)",
+      "Bash(tasklist *)"
+    ]
+  },
+  "$version": 3
+}
